@@ -1,0 +1,427 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+    <!-- Banner Section -->
+    <section class="banner-section banner-one">
+        <div class="banner-bottom-pattern"></div>
+
+		<div class="banner-carousel owl-theme owl-carousel">
+            <!-- Slide Item -->
+			<div class="slide-item">
+                <div class="image-layer" style="background-image: url( {% static 'images/main-slider/1.jpg' %} );"></div>
+				<div class="auto-container">
+					<div class="content-box">
+                        <div class="content">
+                            <div class="inner">
+    <h1>Peacock Paradise<br></h1>
+    <div class="text"><h3>More than a stay, It's a story</h3></div>
+</div>
+
+                        </div>
+					</div>  
+				</div>
+			</div>
+
+			<!-- Slide Item -->
+            <div class="slide-item">
+                <div class="image-layer" style="background-image: url( {% static 'images/main-slider/2.jpg' %} );"></div>
+                <div class="auto-container">
+                    <div class="content-box">
+                        <div class="content">
+                            <div class="inner">
+    <h1>Peacock Paradise<br></h1>
+                                <div class="text"><h3>More than a stay, It's a story</h3></div>
+</div>
+
+                        </div>
+                    </div>  
+                </div>
+            </div>
+
+			<!-- Slide Item -->
+            <div class="slide-item">
+                <div class="image-layer" style="background-image: url( {% static 'images/main-slider/3.jpg' %} );"></div>
+                <div class="auto-container">
+                    <div class="content-box">
+                        <div class="content">
+                            <div class="inner">
+    <h1>Peacock Paradise<br></h1>
+                                <div class="text"><h3>More than a stay, It's a story</h3></div>
+</div>
+
+                        </div>
+                    </div>  
+                </div>
+            </div>
+
+		</div>
+    </section>
+    <!--End Banner Section -->
+
+	<!--About Section-->
+    <section class="about-section">
+        <div class="pattern-bottom"></div>
+        <span class="dotted-pattern dotted-pattern-1"></span>
+        <span class="tri-pattern tri-pattern-1"></span>
+        <div class="auto-container">
+            <!--Filters Section-->
+<!--            <div class="filters-section">-->
+<!--                <div class="form-box default-form filter-form wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">-->
+<!--                    <form action="{% url 'find_package' %}" method="post" class="search-form">{% csrf_token %}-->
+<!--                        <div class="row clearfix">-->
+<!--                            <div class="form-group col-xl-9 col-lg-6 col-md-6 col-sm-12">-->
+<!--                                <div class="field-label">Choose  Category</div>-->
+<!--                                <div class="field-inner">-->
+<!--                                    <select id="category_type" name="category_type" class="search-dropdown" required>-->
+<!--                                      <option value="" disabled selected>Select  Category</option>-->
+<!--                                        {% for data in alldepartments %}-->
+<!--                                        <option value="{{ data.id }}">{{ data.name }}</option>-->
+<!--                                        {% endfor %}-->
+<!--                                  </select>-->
+<!--                                </div>-->
+<!--                            </div>-->
+
+<!--                            <div class="form-group col-xl-3 col-lg-6 col-md-6 col-sm-12">-->
+<!--                                <div class="field-label e-label">&nbsp;</div>-->
+<!--                                <div class="field-inner">-->
+<!--                                    <button type="submit" class="theme-btn btn-style-one"><span class="btn-title">Search</span></button>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </form>-->
+<!--                </div>-->
+<!--            </div>-->
+        	<div class="row clearfix">
+
+                <!--Image Column-->
+
+            </div>
+        </div>
+    </section>
+
+
+    <div class="dashed-separator"><div class="auto-container"><span></span></div></div>
+
+    <!--Rooms Section-->
+   <!-- Rooms Section -->
+<section class="rooms-section-one">
+    <div class="outer-container">
+        <div class="auto-container">
+            <div class="sec-title centered">
+                <h2>Rooms & Suites</h2>
+                <div class="lower-text">
+                    Explore our exclusive Hotel rooms designed for ultimate comfort. Whether it's a romantic getaway, a family vacation, or a luxury retreat, we have the perfect stay for you.
+                </div>
+            </div>
+        </div>
+
+        <div class="row clearfix">
+            {% for i in alldepartments %}
+            <div class="column col-xl-4 col-lg-6 col-md-6 col-sm-12">
+                <div class="room-block-one height-one wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="image-box">
+                            {% if i.image %}
+                            <div class="image-layer" style="background-image: url({{ i.image.url }});"></div>
+                            <figure class="image"><img src="{{ i.image.url }}" alt="Room Image" title=""></figure>
+                            {% else %}
+                            <div class="image-layer" style="background-image: url('/static/images/default.jpg');"></div>
+                            <figure class="image"><img src="/static/images/default.jpg" alt="Default Image" title=""></figure>
+                            {% endif %}
+                        </div>
+                        <div class="cap-box">
+                            <div class="cap-inner">
+                                <div class="price"><span>Rs. {{ i.price_per_hour }}</span></div>
+                                <h5>{{ i.name }}</h5>
+                            </div>
+                        </div>
+                        <div class="hover-box">
+                            <div class="hover-inner">
+                                <h4>{{ i.name }}</h4>
+                                <div class="pricing clearfix">
+                                    <div class="price">From <span>Rs. {{ i.price_per_hour }}</span></div>
+                                </div>
+                                <div class="text">{{ i.description }}</div>
+
+                                {% if request.session.log_id %}
+                                <div class="link-box">
+                                    <a href="{% url 'room_booking' i.id %}" class="theme-btn btn-style-three"><span class="btn-title">View Detail</span></a>
+                                </div>
+                                {% else %}
+                                <div class="link-box">
+                                    <a href="/login" class="theme-btn btn-style-three"><span class="btn-title">View Detail</span></a>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+
+    <!--Featured Section-->
+    <section class="featured-section">
+        <div class="pattern-top"></div>
+        <span class="dotted-pattern dotted-pattern-3"></span>
+        <span class="tri-pattern tri-pattern-3"></span>
+        <div class="auto-container">
+            <div class="featured-block">
+                <div class="row clearfix">
+                    <!--Text Column-->
+                    <div class="text-column col-lg-6 col-md-12 col-sm-12">
+                        <div class="inner wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
+                            <h3>Discover  <br>our Luxury Hotel.</h3>
+                            <div class="text">Our stunning luxury Hotel surounded by breathe taking views..</div>
+                            <div class="link-box">
+                                <a href="about" class="theme-btn btn-style-one"><span class="btn-title">Read More</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Image Column-->
+                    <div class="image-column col-lg-6 col-md-12 col-sm-12">
+                        <div class="inner wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+                            <div class="image-box">
+                                <figure class="image"><a href="#"><img src="static/images/resource/featured-image-4.jpg" alt="" title=""></a></figure>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="featured-block alternate">
+                <div class="row clearfix">
+                    <!--Text Column-->
+                    <div class="text-column col-lg-6 col-md-12 col-sm-12">
+                        <div class="inner wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+                            <h3>Peacock Paradise <br>in Ahmedabad.</h3>
+                            <div class="text">Our luxury Hotel is a hidden gem, offering unparallel beauty and elegance.</div>
+                            <div class="link-box">
+                                <a href="about" class="theme-btn btn-style-one"><span class="btn-title">Discover Now</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Image Column-->
+                    <div class="image-column col-lg-6 col-md-12 col-sm-12">
+                        <div class="inner wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
+                            <div class="image-box">
+                                <figure class="image"><a href="#"><img src="static/images/resource/featured-image-5.jpg" alt="" title=""></a></figure>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--Testimonials Section-->
+    <section class="testimonials-section">
+        <span class="dotted-pattern dotted-pattern-3"></span>
+        <span class="tri-pattern tri-pattern-2"></span>
+        <div class="auto-container">
+            <div class="sec-title centered">
+                <h2>What People Say?</h2>
+                <div class="lower-text">We love to stay here.</div>
+            </div>
+
+            <div class="carousel-box">
+                <div class="testimonial-carousel owl-theme owl-carousel">
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">This hotel is very comfortable and very beautiful place.</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/people1.jpg" alt=""></div>
+                                <div class="name">Palak</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">It was amazing Experience in Peacock Paradise stay , quick service and freindly staff.</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/MS.jpg" alt=""></div>
+                                <div class="name">Aman</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">It was wonderful stay. I look forward to visiting again.</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/resource/testi-thumb-3.jpg" alt=""></div>
+                                <div class="name">Pinal</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">The hospitality was wonderf.The breakfast was delicious and varied.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/photo.jpg" alt=""></div>
+                                <div class="name">vidhi</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text"> The Hotel is like heaven. The service is above all expectations.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/ph.jpg" alt=""></div>
+                                <div class="name">chirag</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">Beautiful created , the way they built it.Perfect location and very good staff.I recommend any time , peaceful atmosphere.</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/1.jpg" alt=""></div>
+                                <div class="name">niyati</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text"> Awesome food, huge variety and selection. Love music, SPA, game room for kids. Giant swimming pools.</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/OIP.jpg" alt=""></div>
+                                <div class="name">Divya</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">The hospitality was wonderf.The breakfast was delicious and varied.</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/resource/testi-thumb-2.jpg" alt=""></div>
+                                <div class="name">deepak</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">It was amazing Experience in Peacock Paradise stay , quick service and freindly staff</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src="static/images/resource/testi-thumb-3.jpg" alt=""></div>
+                                <div class="name">arti</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!--News Section-->
+    <section class="news-section">
+        <div class="pattern-top"></div>
+        <div class="auto-container">
+            <div class="upper-box clearfix">
+                <div class="sec-title">
+                    <h2>Stay with Peacock Paradise </h2>
+                    <div class="lower-text"></div>
+                </div>
+            </div>
+            <div class="row clearfix">
+                <!--News Block-->
+                <div class="news-block col-lg-4 col-md-6 col-sm-12">
+                    <div class="inner-box wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                        <div class="image-box">
+                            <figure class="image"><img src="static/images/photo1.jpg" alt="" title=""></a></figure>
+                        </div>
+                        <div class="post-meta">
+
+                        </div>
+                        <h4>Discover your perfect escape, where luxury meets nature.</a></h4>
+                    </div>
+                </div>
+                <!--News Block-->
+                <div class="news-block col-lg-4 col-md-6 col-sm-12">
+                    <div class="inner-box wow fadeInUp" data-wow-delay="300ms" data-wow-duration="1500ms">
+                        <div class="image-box">
+                            <figure class="image"><img src="static/images/resource/featured-image-4.jpg" alt="" title=""></a></figure>
+                        </div>
+                        <div class="post-meta">
+
+                        </div>
+                        <h4>A dreamy escape where every moment feels like a vacation.</a></h4>
+                    </div>
+                </div>
+                <!--News Block-->
+                <div class="news-block col-lg-4 col-md-6 col-sm-12">
+                    <div class="inner-box wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                        <div class="image-box">
+                            <figure class="image"><img src="static/images/phhoto2.jpeg" alt="" title=""></a></figure>
+                        </div>
+                        <div class="post-meta">
+
+                        </div>
+                        <h4>Find joy in every moment spent in this beautiful paradise.</a></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{%endblock%}

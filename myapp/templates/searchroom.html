@@ -1,0 +1,154 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+   <!-- Banner Section -->
+    <section class="page-banner ext-banner">
+        <div class="image-layer" style="background-image:url(static/images/background/banner-image-2.jpg);"></div>
+        <div class="banner-bottom-pattern"></div>
+
+        <div class="banner-inner">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--End Banner Section -->
+
+     <!--Room Single Section-->
+    <section class="room-single">
+        <div class="circles-two">
+            <div class="c-1"></div>
+            <div class="c-2"></div>
+        </div>
+        <span class="dotted-pattern dotted-pattern-3"></span>
+        <span class="tri-pattern tri-pattern-3"></span>
+        <div class="auto-container">
+            <div class="upper-box wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                <div class="upper-inner">
+                    <h2>{{roomdata.name}}</h2>
+                    <div class="pricing clearfix">
+                        <div class="price">Start From: <span>Rs. {{roomdata.price_per_hour}}</span> / Per Hour</div>
+                    </div>
+                    <div class="text">
+                        <p>{{roomdata.description}}</p>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="details-box wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                <div class="details-inner">
+                    <h3>Room Amenities</h3>
+                    <div class="text">At our resort, every moment is crafted to provide you with the utmost comfort, entertainment, and indulgence.</div>
+                    <ul class="info clearfix">
+                        <li><span class="icon flaticon-tv"></span> Telivision</li>
+                        <li><span class="icon flaticon-wifi"></span> Wi-Fi</li>
+                        <li><span class="icon flaticon-coffee-cup"></span> Breakfast</li>
+                        <li><span class="icon flaticon-bathtub"></span> Bathtub</li>
+                        <li><span class="icon flaticon-stones"></span> Spa</li>
+                        <li><span class="icon flaticon-newspaper"></span> Newspaper</li>
+                        <li><span class="icon flaticon-wine-glass"></span> Mini Bar</li>
+                        <li><span class="icon flaticon-dumbbell"></span> Gymnasium</li>
+                    </ul>
+                </div>
+            </div>
+
+           <div class="lower-box">
+                <div class="row clearfix">
+                    {% for i in allimage %}
+                    <div class="image-block col-lg-6 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                        <figure class="image"><a href="images/resource/featured-image-23.jpg" class="lightbox-image"><img src="{{ i.g_image.url}}" alt="" title=""></a></figure>
+                    </div>
+                   {% endfor %}
+                </div>
+            </div>
+                <br><br>
+
+
+
+
+
+
+
+        </div>
+                    </section>
+
+    <!--Rooms Section-->
+   <!--- <section class="rooms-section alternate">
+        <span class="dotted-pattern dotted-pattern-3"></span>
+        <span class="tri-pattern tri-pattern-3"></span>
+        <div class="auto-container">
+            <div class="sec-title centered">
+                <h2>Room & Suites</h2>
+                <div class="lower-text">.</div>
+            </div>
+            <div class="row clearfix">
+
+                <div class="room-block-two col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="image-box">
+                            <figure class="image"><a href="room-single.html"><img src="images/resource/featured-image-21.jpg" alt="" title=""></a></figure>
+                        </div>
+                        <div class="lower-box">
+                            <h4>Balcony Room</h4>
+                            <div class="pricing clearfix">
+                                <div class="price">From <span>3000rs</span></div>
+                            </div>
+
+                            <div class="text">Experience the beauty of nature right from your own private space with our balcony room.</div>
+                            <div class="link-box"><a href="room-single.html" class="theme-btn btn-style-three"><span class="btn-title">Check Availability</span></a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-block-two col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="300ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="image-box">
+                            <figure class="image"><a href="room-single.html"><img src="images/resource/featured-image-22.jpg" alt="" title=""></a></figure>
+                        </div>
+                        <div class="lower-box">
+                            <h4>Deluxe Room</h4>
+                            <div class="pricing clearfix">
+                                <div class="price">From <span>12000rs</span></div>
+
+                            </div>
+
+                            <div class="text">Check out our deluxe rooms. These rooms are all about comfort and style.</div>
+                            <div class="link-box"><a href="room-single.html" class="theme-btn btn-style-three"><span class="btn-title">Check Availability</span></a></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="room-block-two col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="600ms" data-wow-duration="1500ms">
+                    <div class="inner-box">
+                        <div class="image-box">
+                            <figure class="image"><a href="room-single.html"><img src="images/resource/featured-image-23.jpg" alt="" title=""></a></figure>
+                        </div>
+                        <div class="lower-box">
+                            <h4>Superior Room</h4>
+                            <div class="pricing clearfix">
+                                <div class="price">From <span>8000rs</span></div>
+
+                            </div>
+
+                            <div class="text">Welcome to our super rooms where luxury meets coomfort in an unparalleled setting.</div>
+                            <div class="link-box"><a href="room-single.html" class="theme-btn btn-style-three"><span class="btn-title">Check Availability</span></a></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>-->
+
+
+
+
+
+{%endblock%}

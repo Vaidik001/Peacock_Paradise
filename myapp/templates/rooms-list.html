@@ -1,0 +1,60 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+    <!-- Banner Section -->
+    <section class="page-banner">
+        <div class="image-layer" style="background-image:url( {% static 'images/background/banner-image-2.jpg' %} );"></div>
+        <div class="banner-bottom-pattern"></div>
+
+        <div class="banner-inner">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+                    <h1>Room List</h1>
+                    <div class="page-nav">
+                        <ul class="bread-crumb clearfix">
+                            <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                            <li class="active">Rooms List</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--End Banner Section -->
+
+    <!--Rooms Section-->
+    <section class="rooms-section rooms-list p-5">
+        <div class="auto-container">
+            <div class="rooms-box">
+                {%for i in allrooms%}
+                    <div class="room-block-four wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                        <div class="inner-box">
+                            <div class="image-box">
+                                <div class="image-layer" style="background-image: url( /media/{{i.image}} );"></div>
+                            </div>
+                            <div class="content-box">
+                                <h4>{{i.name}}</h4>
+                                <div class="text">{{i.description}}</div>
+                                <div class="price my-2"><span>{{i.price_per_hour}} </span>/ Per Night</div>
+                                 <div class="price my-2"><span>{{i.capacity}} </span>/ Capacity</div>
+                                <div class="price my-2"><span> </span>Available</div>
+                                    {%if request.session.log_id%}
+                                        {%if i.is_available%}
+                                        <div class="mt-4"><a href="/room_booking/{{i.id}}" class="theme-btn btn-style-one"><span class="btn-title">View Details</span></a></div>
+                                        {%else%}
+                                            <div class="link-box"><h3 class="btn-title">Not Available</h3></div>
+                                        {%endif%}
+                                    {%else%}
+                                        <div class="link-box"><a href="/login" class="theme-btn btn-style-three"><span class="btn-title">View Detail</span></a></div>
+                                    {%endif%}
+                            </div>
+                        </div>
+                    </div>
+                {%endfor%}
+            </div>
+        </div>
+    </section>
+
+ {%endblock%}

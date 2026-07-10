@@ -1,0 +1,79 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+    <!-- Banner Section -->
+    <section class="page-banner">
+        <div class="image-layer" style="background-image:url( {% static 'images/background/banner-image-4.jpg' %} );"></div>
+        <div class="banner-bottom-pattern"></div>
+
+        <div class="banner-inner">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+                    <h1>Stay Touch with Peacock Paradise</h1>
+                    <div class="page-nav">
+                        <ul class="bread-crumb clearfix">
+                            <li><a href="/">Home</a></li>
+                            <li class="active">Login</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--End Banner Section -->
+
+    <!--Contact Section-->
+    <section class="contact-section-two">
+        <div class="auto-container clearfix">
+            <div class="row clearfix">
+
+                <div class="form-col col-lg-6 col-md-12 col-sm-12">
+                    <div class="inner">
+                        <div class="form-box default-form contact-form-two wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms">
+                            <h3>Login here</h3>
+                            <form method="post" action="/login">
+                                {%csrf_token%}
+                                <div class="form-group">
+                                    <div class="field-inner">
+                                        <input type="email" name="email2" value="" placeholder="Email" required="">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="field-inner">
+                                        <input type="password" name="password2" value="" placeholder="Password" required="">
+                                    </div>
+                                </div>
+                                <div class="forgot-password-link">
+                                        <!-- Forgot Password Link -->
+                                    <a href="/forgotpwd" >Forgot Password?</a>
+                                </div>
+
+                                <div class="clearfix remember-box">
+                                    <div class="pull-left">
+                                        <input type="checkbox" />
+                                        <label>Remember Me</label>
+                                    </div>
+                                </div>
+                                <!-- /.form-grp -->
+                                <div class="form-group">
+                                    <button type="submit" class="theme-btn btn-style-one"><span class="btn-title">Login</span></button>
+                                </div>
+                        </form>
+                            <div class="forgot-password-link">
+								<!-- Forgot Password Link -->
+                            <a href="/register ">Register an account?</a>
+                        </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+
+ {%endblock%}

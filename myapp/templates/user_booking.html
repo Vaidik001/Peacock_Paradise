@@ -1,0 +1,112 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+
+
+
+    <!-- Banner Section -->
+    <section class="page-banner">
+        <div class="image-layer" style="background-image:url( {% static 'images/background/banner-image-2.jpg' %} );"></div>
+        <div class="banner-bottom-pattern"></div>
+
+        <div class="banner-inner">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+                    <h1>Order History</h1>
+                    <div class="page-nav">
+                        <ul class="bread-crumb clearfix">
+                            <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                            <li class="active">Order History</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--End Banner Section -->
+
+        <h2 align="center">Package Booking History</h2>
+        <div class="quicky-wishlist_area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <form action="javascript:void(0)">
+                            <div class="table-content table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th class="cart-product-name">User</th>
+                                            <th class="cart-product-name">Package</th>
+                                            <th class="cart-product-name">Description</th>
+                                            <th class="quicky-product-price">Price</th>
+                                            <th class="quicky-product-price">Status</th>
+                                            <th class="quicky-product-price">Cancel</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for packagedetails in allvenue %}
+                                            <tr>
+                                                <td class="quicky-product-name"><img width="300px" src="/media/{{ packagedetails.package.image1 }}"></td>
+                                                <td class="quicky-product-name">{{ packagedetails.package.name }}</td>
+                                                <td class="quicky-product-name">{{ packagedetails.package.description }}</td>
+                                                <td class="quicky-product-price"><span class="amount">{{ packagedetails.total_price }}</span></td>
+                                                <td class="quicky-product-price"><span class="amount">{{ packagedetails.status }}</span></td>
+                                                <td class="quicky-product-action">
+                                                    <a href="{% url 'cancel_bookings' packagedetails.id %}" class="btn btn-danger">Cancel Booking</a>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+<br><br>
+
+
+<h2 align="center">Room Booking History</h2>
+        <div class="quicky-wishlist_area">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <form action="javascript:void(0)">
+                            <div class="table-content table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th class="cart-product-name">User</th>
+                                            <th class="cart-product-name">Room</th>
+                                            <th class="cart-product-name">Description</th>
+                                            <th class="quicky-product-price">Price</th>
+                                            <th class="quicky-product-price">Status</th>
+                                            <th class="quicky-product-price">Cancel</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for packagedetails in roombooking %}
+                                            <tr>
+                                                <td class="quicky-product-name"><img width="300px" src="/media/{{ packagedetails.room.image }}"></td>
+                                                <td class="quicky-product-name">{{ packagedetails.room.name }}</td>
+                                                <td class="quicky-product-name">{{ packagedetails.room.description }}</td>
+                                                <td class="quicky-product-price"><span class="amount">{{ packagedetails.total_price }}</span></td>
+                                                <td class="quicky-product-price"><span class="amount">{{ packagedetails.status }}</span></td>
+                                                <td class="quicky-product-action">
+                                                        <a href="{% url 'cancel_room_bookings' packagedetails.id %}" class="btn btn-danger">Cancel Booking</a>
+                                                </td>
+                                            </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {%endblock%}

@@ -1,0 +1,156 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+<style>
+    .profile-container {
+        margin: 100px auto;
+        max-width: 800px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .profile-header {
+        background-color: #da5159;
+        color: #ffffff;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .profile-header h2 {
+        margin: 0;
+        font-size: 28px;
+        color:white;
+    }
+
+    .profile-image {
+        text-align: center;
+        padding: 20px;
+        background-color: #f8f9fa;
+    }
+
+    .profile-image img {
+        border-radius: 5%;
+        max-width: 150px;
+        border: 3px solid #da5159;
+    }
+
+    .profile-details {
+        padding: 20px;
+        background-color: #ffffff;
+    }
+
+    .profile-item {
+        margin-bottom: 15px;
+        border-bottom: 1px solid #e5e5e5;
+        padding-bottom: 10px;
+    }
+
+    .profile-item:last-child {
+        border-bottom: none;
+    }
+
+    .profile-item label {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .profile-item p {
+        margin-top: 5px;
+        font-size: 16px;
+        color: #666;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .profile-container {
+            margin: 20px;
+        }
+
+        .profile-header h2 {
+            font-size: 24px;
+        }
+    }
+</style>
+
+    <!-- Banner Section -->
+    <section class="page-banner">
+        <div class="image-layer" style="background-image:url( {% static 'images/background/banner-image-1.jpg' %} );"></div>
+        <div class="banner-bottom-pattern"></div>
+
+        <div class="banner-inner">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+                    <h1>User Detail</h1>
+                    <div class="page-nav">
+                        <ul class="bread-crumb clearfix">
+                            <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                            <li class="active">User Detail</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--End Banner Section -->
+
+<div class="profile-container">
+    <div class="profile-header">
+        <h2>{{ user_profile.user.name }}'s Profile</h2>
+    </div>
+
+    <div class="profile-image">
+        <img src="{{ user_profile.profile_image.url }}" alt="Profile Image">
+    </div>
+
+    <div class="profile-details">
+        <div class="profile-item">
+            <label>Address:</label>
+            <p>{{ user_profile.address }}</p>
+        </div>
+
+        <div class="profile-item">
+            <label>Date of Birth:</label>
+            <p>{{ user_profile.date_of_birth|date:"F j, Y" }}</p>
+        </div>
+
+        <div class="profile-item">
+            <label>Gender:</label>
+            <p>{{ user_profile.gender }}</p>
+        </div>
+
+<!--        <div class="profile-item">-->
+<!--            <label>Passport Number:</label>-->
+<!--            <p>{{ user_profile.passport_number }}</p>-->
+<!--        </div>-->
+
+        <div class="profile-item">
+            <label>Nationality:</label>
+            <p>{{ user_profile.nationality }}</p>
+        </div>
+
+        <div class="profile-item">
+            <label>Aadhar Number:</label>
+            <p>{{ user_profile.adhar_number }}</p>
+        </div>
+
+<!--        <div class="profile-item">-->
+<!--            <label>Preferred Travel Mode:</label>-->
+<!--            <p>{{ user_profile.preferred_travel_mode }}</p>-->
+<!--        </div>-->
+
+        <div class="profile-item">
+            <label>Emergency Contact:</label>
+            <p>{{ user_profile.emergency_contact }}</p>
+        </div>
+
+<!--        <div class="profile-item">-->
+<!--            <a href="/editprofile" class="btn btn-primary btn-block">Edit Profile</a>-->
+<!--        </div>-->
+    </div>
+</div>
+
+ {%endblock%}

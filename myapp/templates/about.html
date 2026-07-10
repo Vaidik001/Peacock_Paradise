@@ -1,0 +1,173 @@
+{%extends 'base.html'%}
+{%block main%}
+{%load static%}
+{%include 'messages.html'%}
+
+
+    <!-- Banner Section -->
+    <section class="page-banner">
+        <div class="image-layer" style="background-image:url( {% static 'images/background/banner-image-1.jpg' %} );"></div>
+        <div class="banner-bottom-pattern"></div>
+
+        <div class="banner-inner">
+            <div class="auto-container">
+                <div class="inner-container clearfix">
+                    <h1>About Us</h1>
+                    <div class="page-nav">
+                        <ul class="bread-crumb clearfix">
+                            <li><a href=" {% static 'index.html' %} ">Home</a></li>
+                            <li class="active">About Us</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--End Banner Section -->
+
+    <!--Featured Section-->
+    <section class="featured-section-four about-page">
+        <span class="dotted-pattern dotted-pattern-11"></span>
+        <div class="circles-two">
+            <div class="c-1"></div>
+            <div class="c-2"></div>
+        </div>
+        <div class="auto-container">
+            <div class="row clearfix">
+                <!--Text Column-->
+                <div class="text-column col-lg-6 col-md-12 col-sm-12">
+                   <div class="inner">
+    <div class="sec-title">
+        <h2>Unwind in <br>Our Luxurious Hotel</h2>
+    </div>
+    <div class="text">
+        Escape to paradise and experience unmatched comfort at our exclusive hotel. Indulge in world-class amenities, breathtaking ocean views, and personalized hospitality that guarantees a rejuvenating stay.
+    </div>
+    <ul class="features">
+        <li>Spacious, elegantly designed suites with stunning views.</li>
+        <li>Gourmet dining with locally inspired flavors.</li>
+        <li>Relaxing spa treatments and private beach access.</li>
+    </ul>
+    <div class="signature">
+        <img src="{% static 'images/resource/signature-1.png' %}" alt="Signature" title="Signature">
+    </div>
+</div>
+                </div>
+                <!--Image Column-->
+                <div class="image-column col-lg-6 col-md-12 col-sm-12">
+                    <div class="inner">
+                        <span class="dotted-pattern dotted-pattern-10"></span>
+                        <div class="image-box clearfix">
+                            <figure class="image wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms"><img src=" {% static 'images/resource/featured-image-12.jpg' %} " alt="" title=""></figure>
+                            <figure class="image wow fadeInRight" data-wow-delay="0ms" data-wow-duration="1500ms"><img src=" {% static 'images/resource/featured-image-13.jpg' %} " alt="" title=""></figure>
+                            <figure class="image wow fadeInLeft" data-wow-delay="300ms" data-wow-duration="1500ms"><img src=" {% static 'images/resource/featured-image-14.jpg' %} " alt="" title=""></figure>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!--Testimonials Section-->
+    <section class="testimonials-section">
+        <span class="dotted-pattern dotted-pattern-3"></span>
+        <span class="tri-pattern tri-pattern-2"></span>
+        <div class="auto-container">
+            <div class="sec-title centered">
+                <h2>What People Say?</h2>
+    <div class="lower-text">Hear from our happy guests who have experienced the luxury, comfort, and exceptional hospitality of our hotel. From breathtaking views to world-class services, discover why our visitors keep coming back!</div>
+            </div>
+
+            <div class="carousel-box">
+                <div class="testimonial-carousel owl-theme owl-carousel">
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">"An unforgettable experience! The hotel exceeded all my expectations with breathtaking views, luxurious rooms, and top-notch service. I can't wait to visit again!"</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src=" {% static 'images/resource/testi-thumb-1.jpg' %} " alt=""></div>
+                                <div class="name">nirav patel</div>
+                                <div class="designation">Guest</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+        <div class="text">"The ultimate getaway! We loved the gourmet dining options and the breathtaking sunset views from our balcony. A truly relaxing and luxurious experience!"</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src=" {% static 'images/resource/testi-thumb-2.jpg' %} " alt=""></div>
+                                <div class="name">mahesh desai</div>
+                                <div class="designation">Guest</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+        <div class="text">"Absolutely stunning! From the serene beaches to the luxurious spa treatments, everything was perfect. The staff went above and beyond to make our stay memorable."</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src=" {% static 'images/resource/testi-thumb-3.jpg' %} " alt=""></div>
+                                <div class="name">ram sai</div>
+                                <div class="designation">Guest</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+        <div class="text">"The ultimate getaway! We loved the gourmet dining options and the breathtaking sunset views from our balcony. A truly relaxing and luxurious experience!"</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src=" {% static 'images/resource/testi-thumb-1.jpg' %} " alt=""></div>
+                                <div class="name">Mark Adams</div>
+                                <div class="designation">Guest</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-block">
+                        <div class="inner">
+                            <div class="content-box">
+                                <div class="content">
+                                    <div class="quote-icon"><span class="flaticon-quote-1"></span></div>
+                                    <div class="text">"An unforgettable experience! The resort exceeded all my expectations with breathtaking views, luxurious rooms, and top-notch service. I can't wait to visit again!"</div>
+                                </div>
+                            </div>
+
+                            <div class="info">
+                                <div class="image"><img src=" {% static 'images/resource/testi-thumb-2.jpg' %} " alt=""></div>
+                                <div class="name">falguni pathak</div>
+                                <div class="designation">Guest</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+{%endblock%}
